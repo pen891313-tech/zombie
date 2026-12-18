@@ -289,17 +289,17 @@ const WEAP={
  tesla:{nm:'번개총',r:2,dmg:14,rate:4,n:1,sp:.03,life:.7,pc:0,chain:1,p:2.7},
  ice:{nm:'얼음총',r:2,dmg:14,rate:4.5,n:1,sp:.04,life:.7,pc:1,slow:2,p:2.7},
  minigun:{nm:'미니건',r:3,dmg:9,rate:9,n:1,sp:.1,life:.7,pc:0,p:1.93},
- rocket:{nm:'로켓포',r:3,dmg:44,rate:1,n:1,sp:0,life:.9,pc:0,boom:1,sfx:'shotgun',p:1.74},
+ rocket:{nm:'로켓포',r:3,dmg:34,rate:.85,n:1,sp:0,life:.9,pc:0,boom:1,sfx:'shotgun',p:1.74},
  rail:{nm:'레일건',r:3,dmg:55,rate:1.2,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:1.48},
  dart:{nm:'마취 다트총',r:0,dmg:10,rate:3,n:1,sp:.03,life:.7,pc:0,slow:1,p:5.86},
  carbine:{nm:'카빈 소총',r:1,dmg:11,rate:4.5,n:1,sp:.04,life:.8,pc:1,p:4.98},
  pitch:{nm:'쇠스랑',r:1,dmg:28,rate:1.6,n:1,sp:0,life:0,pc:0,melee:{r:125,arc:1.0},p:4.27},
- glaunch:{nm:'유탄 발사기',r:2,dmg:30,rate:1.2,n:1,sp:0,life:.8,pc:0,boom:1,sfx:'shotgun',p:2.86},
+ glaunch:{nm:'유탄 발사기',r:2,dmg:26,rate:1.1,n:1,sp:0,life:.8,pc:0,boom:1,sfx:'shotgun',p:2.86},
  acid:{nm:'산성 분무기',r:2,dmg:1.6,rate:12,n:3,sp:.18,life:.36,pc:3,cone:1,p:2.86},
  plasma:{nm:'플라즈마 소총',r:3,dmg:20,rate:4,n:1,sp:.03,life:.9,pc:2,chain:1,p:1.62},
  scythe:{nm:'사신의 낫',r:3,dmg:40,rate:1.8,n:1,sp:0,life:0,pc:0,melee:{r:135,arc:3.6},slow:1,p:1.62},
  thunder:{nm:'폭풍 번개총',r:4,dmg:20,rate:5,n:1,sp:.02,life:.95,pc:2,chain:1,slow:1,p:0.37},
- nova:{nm:'블랙홀 포',r:4,dmg:70,rate:1,n:1,sp:0,life:1,pc:0,boom:1,slow:2,sfx:'shotgun',p:0.37},
+ nova:{nm:'블랙홀 포',r:4,dmg:52,rate:.8,n:1,sp:0,life:1,pc:0,boom:1,slow:2,sfx:'shotgun',p:0.37},
  bat:{nm:'야구 방망이',r:0,dmg:21,rate:2,n:1,sp:0,life:0,pc:0,melee:{r:85,arc:1.7},p:5.48},       // 근접: 앞쪽 부채꼴을 한 번에 때려요
  axe:{nm:'소방 도끼',r:1,dmg:34,rate:1.4,n:1,sp:0,life:0,pc:0,melee:{r:95,arc:1.9},p:4.3},
  saw:{nm:'전기톱',r:2,dmg:8,rate:9,n:1,sp:0,life:0,pc:0,melee:{r:80,arc:1.2},p:2.7},
@@ -965,7 +965,7 @@ function step(dt){if(!world||!G)return;const now=DB.now(),pn=performance.now();
     for(let i=0;i<n;i++){const a=W.cone&&!shot?myP.a+(Math.random()-.5)*2*W.sp:aA+(n>1?(i-(n-1)/2)*spr*2/(n-1):0)+(n>1?0:(Math.random()-.5)*((TM.spr||1)>1?W0.sp*1.5:0));/* 기본 명중률 100%: 조준한 곳으로 정확히 (손떨림 특성만 흔들려요) */const v=W.boom?620:W.pc>50?1500:800;
       bullets.push({x:myP.x+Math.cos(a)*24,y:myP.y+Math.sin(a)*24,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:W.life,dmg:W.dmg*(1+.08*up().dmg)*(1+.08*myLv())*(1+(TM.gun||0))*myDmgM()*(shot&&W.n<5?.7:1),mine:1,h:1.2,pc:(W.pc||0)+(W.pc>50?0:(TM.pcx||0)),hit:new Set(),slow:W.slow,boom:W.boom,chain:W.chain,w:myW()})}
     myFlash=pn;recoil=1;const big=W.n>3||W.dmg>=26;kick.x-=Math.cos(myP.a)*(big?.6:.3);kick.z-=Math.sin(myP.a)*(big?.6:.3);shake=Math.min(1,shake+(big?.25:W.rate>10?.03:.07));sfx(W.sfx||(shot?'shotgun':'shot'))}
-  const rocketBoom=b=>{if(b.boomed)return;b.boomed=1;b.life=0;const BR=95*(TM.boom||1);b.dmg*=(TM.boom||1);boom3(b.x,b.y,BR);sfx('boom',.8);shake=Math.min(1,shake+.35);if(world.po)PPOS().forEach((p,i)=>{if(world.po[i]>0&&dist(b.x,b.y,p.x,p.y)<BR+50)pendHits['p'+i]=(pendHits['p'+i]||0)+b.dmg});for(const z of zs.values()){if(z.dead)continue;const d=dist(b.x,b.y,z.x,z.y);if(d<BR+ZT[z.t].r){const dm=b.dmg*(1-.4*d/BR);{const A=armOf(z);const dm2=A?Math.max(dm*.25,dm-A):dm;pendHits[z.id]=(pendHits[z.id]||0)+dm2;z.pend=(z.pend||0)+dm2}z.flash=1;if(z.hp-z.pend<=0){z.dead=1;z.deadAt=pn;killFx(z,true)}}}};
+  const rocketBoom=b=>{if(b.boomed)return;b.boomed=1;b.life=0;const BR=80*(TM.boom||1);/* 폭발 반지름 95→80 */b.dmg*=(TM.boom||1);boom3(b.x,b.y,BR);sfx('boom',.8);shake=Math.min(1,shake+.35);if(world.po)PPOS().forEach((p,i)=>{if(world.po[i]>0&&dist(b.x,b.y,p.x,p.y)<BR+50)pendHits['p'+i]=(pendHits['p'+i]||0)+b.dmg});for(const z of zs.values()){if(z.dead)continue;const d=dist(b.x,b.y,z.x,z.y);if(d<BR+ZT[z.t].r){const dm=b.dmg*(1-.55*d/BR);{const A=armOf(z);const dm2=A?Math.max(dm*.25,dm-A):dm;pendHits[z.id]=(pendHits[z.id]||0)+dm2;z.pend=(z.pend||0)+dm2}z.flash=1;if(z.hp-z.pend<=0){z.dead=1;z.deadAt=pn;killFx(z,true)}}}};
   const FIRE=['#ff922b','#ffd43b','#ff6b3d','#fff3b0'],ICE=['#a5d8ff','#e7f5ff','#74c0fc'];
   for(const b of bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
     if(b.w&&G.parts.length<PMAX){const fire=b.w==='flame';if(fire||((b.w==='water'||b.w==='ice'||b.w==='tesla'||b.w==='acid'||b.w==='plasma'||b.w==='thunder'||b.w==='nova')&&Math.random()<.5)){const C=fire?FIRE:b.w==='tesla'||b.w==='thunder'?['#9fe7ff','#ffffff']:b.w==='acid'?['#a9e34b','#d8f5a2','#5c940d']:b.w==='plasma'?['#e599f7','#ffffff','#be4bdb']:b.w==='nova'?['#5f3dc4','#9775fa','#000000']:ICE;G.parts.push({x:b.x*K,y:1.05+Math.random()*.4,z:b.y*K,vx:b.vx*K*(fire?.12:.05)+(Math.random()-.5)*2,vy:fire?1.5+Math.random()*2:.3,vz:b.vy*K*(fire?.12:.05)+(Math.random()-.5)*2,life:fire?.18+Math.random()*.2:.2,max:fire?.38:.2,s:fire?1.3+Math.random()*1.3:.8,c:C[Math.floor(Math.random()*C.length)]})}}
