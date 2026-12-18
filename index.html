@@ -212,7 +212,7 @@ async function initDB(){
     get:async p=>(await fdb.get(fdb.ref(db,p))).val(),
     set:(p,v)=>fdb.set(fdb.ref(db,p),clean(v)),
     update:(p,o)=>fdb.update(fdb.ref(db,p),clean(o)),
-    on:(p,cb)=>fdb.onValue(fdb.ref(db,p),s=>cb(s.val())),
+    on:(p,cb,er)=>fdb.onValue(fdb.ref(db,p),s=>cb(s.val()),er||(()=>{})),
     claim:async(p,val)=>{const r=await fdb.runTransaction(fdb.ref(db,p),cur=>{if(cur&&cur.uid!==val.uid)return;return val});return r.committed},
     tx:async(p,fn)=>{const r=await fdb.runTransaction(fdb.ref(db,p),cur=>{const v=fn(cur);return v===undefined?undefined:clean(v)});return r.committed}};
 }
@@ -350,7 +350,14 @@ function clearSubs(){unsub.forEach(f=>f&&f());unsub=[]}
 const ui=h=>{$('#ui').innerHTML=h;$('#ui').classList.remove('hidden')};
 
 /* ===== 처음 화면 ===== */
+/* ===== 잠금: 선생님이 관리자 화면에서 잠그면 학생은 방을 만들거나 들어갈 수 없어요 ===== */
+let LOCK=null;const tOK=()=>{try{return sessionStorage.getItem('zd-t-ok')===DB.uid}catch(e){return false}};
+function lockOn(){return !!(LOCK&&LOCK.on)&&!tOK()}
+function applyLock(){if(!lockOn()){if(role===''&&$('#lockCard'))home();return}
+  if(role==='player'){const c=code;try{DB.set(`zd/rooms/${c}/players/${DB.uid}`,null)}catch(e){}toast('선생님이 게임을 잠갔어요');home();return}
+  if(role==='')home()}
 function home(){stopGame();clearSubs();hostStop();S=null;world=null;role='';
+  if(lockOn()){ui(`<div class="screen"><div class="card" id="lockCard" style="text-align:center"><div class="title">좀비 막기</div><div style="font-size:56px;margin:8px 0">🔒</div><h2 style="margin:0 0 6px">지금은 잠겨 있어요</h2><p>${esc(LOCK.msg||'수업 시간에 선생님이 열어 주면 할 수 있어요.')}</p><button id="adm" style="margin-top:10px;background:transparent;color:var(--mute);min-height:30px;font-weight:400">관리자</button><p class="mlab" style="opacity:.45;margin:4px 0 0">버전 ${VER}</p></div></div>`);$('#adm').onclick=adminLogin;return}
   ui(`<div class="screen"><div class="card" style="text-align:center"><div class="title">좀비 막기</div><p class="sub">5명이 힘을 합쳐 거점을 지켜요${SRV>1?` · <b>${SRV}번 서버</b>`:''}</p>
   <input id="nm" maxlength="8" placeholder="이름 (예: 12 홍길동)" value="${esc(localStorage.getItem('zd-name')||'')}">
   <div class="row"><input id="cd" inputmode="numeric" maxlength="4" placeholder="방 코드 4자리" value="${esc(localStorage.getItem('zd-room')||'')}"><button class="pri" id="join">들어가기</button></div>
@@ -358,10 +365,10 @@ function home(){stopGame();clearSubs();hostStop();S=null;world=null;role='';
   <p class="mlab" style="margin-top:16px">이동 WASD·방향키 · 마우스로 조준하고 누르고 있으면 쏴요 · 아이템 1·2·3<br>휴대폰은 왼쪽 조이스틱, 쏘기는 자동이에요</p>
   <button id="adm" style="margin-top:6px;background:transparent;color:var(--mute);min-height:30px;font-weight:400">관리자</button><p class="mlab" style="opacity:.45;margin:4px 0 0">버전 ${VER}</p></div></div>`);
   const nm=()=>{const v=$('#nm').value.trim().slice(0,8);if(!v){toast('이름을 넣어 주세요');return null}localStorage.setItem('zd-name',v);return v};
-  $('#join').onclick=async()=>{au();const n=nm();if(!n)return;const B=$('#join');B.disabled=true;B.textContent='들어가는 중…';setTimeout(()=>{if(B.isConnected){B.disabled=false;B.textContent='들어가기'}},6000);const c=$('#cd').value.trim();const m=await DB.get(`zd/rooms/${c}/meta`);if(!m){toast('그런 방이 없어요');return}if(m.status==='closed'){toast('끝난 방이에요. 새 방을 만들어 주세요');try{localStorage.removeItem('zd-room')}catch(e){}return}
+  $('#join').onclick=async()=>{au();if(lockOn()){home();return}const n=nm();if(!n)return;const B=$('#join');B.disabled=true;B.textContent='들어가는 중…';setTimeout(()=>{if(B.isConnected){B.disabled=false;B.textContent='들어가기'}},6000);const c=$('#cd').value.trim();const m=await DB.get(`zd/rooms/${c}/meta`);if(!m){toast('그런 방이 없어요');return}if(m.status==='closed'){toast('끝난 방이에요. 새 방을 만들어 주세요');try{localStorage.removeItem('zd-room')}catch(e){}return}
     const ps=(await DB.get(`zd/rooms/${c}/players`))||{};const n2=Object.entries(ps).filter(([u,p])=>u!==DB.uid&&fresh(p)).length;if(n2>=MAXP){toast('방이 꽉 찼어요 (5명)');return}enter(c,n)};
   $('#cd').onkeydown=e=>{if(e.key==='Enter')$('#join').click()};
-  $('#make').onclick=async()=>{au();const n=nm();if(!n)return;const B=$('#make');B.disabled=true;B.textContent='방 만드는 중…';setTimeout(()=>{if(B.isConnected){B.disabled=false;B.textContent='새 방 만들기 (방장)'}},6000);let c;for(let i=0;i<20;i++){c=String(1000+Math.floor(Math.random()*9000));if(!await DB.get(`zd/rooms/${c}/meta`))break}
+  $('#make').onclick=async()=>{au();if(lockOn()){home();return}const n=nm();if(!n)return;const B=$('#make');B.disabled=true;B.textContent='방 만드는 중…';setTimeout(()=>{if(B.isConnected){B.disabled=false;B.textContent='새 방 만들기 (방장)'}},6000);let c;for(let i=0;i<20;i++){c=String(1000+Math.floor(Math.random()*9000));if(!await DB.get(`zd/rooms/${c}/meta`))break}
     await DB.set(`zd/rooms/${c}/meta`,{host:DB.uid,status:'lobby',created:DB.now(),seed:Math.floor(Math.random()*1e9)});await DB.set(`zd/index/${c}`,{created:DB.now(),status:'lobby',n:1,wave:0});enter(c,n)};
   $('#adm').onclick=adminLogin}
 
@@ -383,7 +390,7 @@ let myP=null,hb=0,hostWatch=0;
 const nkey=n=>String(n).replace(/[.#$\[\]\/\s]/g,'_')||'_';
 function keepTr(){if(!myP||!code)return;const v={tr:myP.tr,rr:myP.rr||0};DB.set(`zd/rooms/${code}/meta/kr/${nkey(myP.n)}`,v);try{localStorage.setItem(`zd-kr-${code}-${myP.n}`,JSON.stringify(v))}catch(e){}}
 function onMeta(){if(!room)return;if(room.status==='closed'){if(!inGame){toast('끝난 방이에요. 새 방을 만들어 주세요');home()}return}if((room.status==='play')&&!inGame)startGame();else if(room.status==='lobby'){if(inGame)stopGame();lobby()}else if(!inGame)lobby();if(room.host===DB.uid&&room.status==='play'&&!hostOn)hostStart()}
-let lobbyKey='';const VER='12.12b';
+let lobbyKey='';const VER='12.18';
 /* 대기실을 화면 크기에 맞춰 줄여서 스크롤 없이 한 화면에 */
 function fitLobby(){const c=$('#ui .card.lob');if(!c)return;c.style.zoom='';if(innerWidth<=700)return;const s=Math.min(1,(innerHeight-44)/c.offsetHeight,(innerWidth-40)/c.offsetWidth);if(s<1)c.style.zoom=Math.max(.5,s).toFixed(3)}
 addEventListener('resize',fitLobby);
@@ -1180,11 +1187,13 @@ async function teacherOk(pw){const h=await sha(pw);try{await DB.set(`teacherKeys
 function adminLogin(){if(DEMO||sessionStorage.getItem('zd-t-ok')===DB.uid){adminHome();return}
   ui(`<div class="screen"><div class="card"><h2>관리자 비밀번호</h2><p class="mlab">처음 한 번 넣은 비밀번호가 관리자 비밀번호로 정해져요.</p><input id="pw" type="password"><p id="err" style="color:var(--blood)"></p><div class="row"><button id="no">취소</button><button class="pri" id="ok">확인</button></div></div></div>`);
   $('#no').onclick=home;const go=async()=>{if(await teacherOk($('#pw').value)){sessionStorage.setItem('zd-t-ok',DB.uid);adminHome()}else $('#err').textContent='비밀번호가 맞지 않아요'};$('#ok').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()}}
-function adminHome(){clearSubs();role='admin';let idx={},sc={};
+function adminHome(){clearSubs();role='admin';if(DEMO)try{sessionStorage.setItem('zd-t-ok',DB.uid)}catch(e){}let idx={},sc={};
   const draw=()=>{const rooms=Object.entries(idx).sort((a,b)=>(b[1].created||0)-(a[1].created||0));const S2=Object.values(sc).sort((a,b)=>(b.wave-a.wave)||(a.ms-b.ms)).slice(0,30);const st={lobby:'대기 중',play:'게임 중',win:'승리',over:'함락'};
     ui(`<div class="screen" style="align-items:start"><div style="width:min(1100px,96vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px">
+    <div class="card" style="width:auto;grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-color:${LOCK&&LOCK.on?'var(--blood)':'var(--line)'}"><div style="font-size:40px">${LOCK&&LOCK.on?'🔒':'🔓'}</div><div style="flex:1;min-width:220px"><h2 style="margin:0">${LOCK&&LOCK.on?'잠겨 있어요':'열려 있어요'}${SRV>1?` <span class="mlab">(${SRV}번 서버)</span>`:''}</h2><p class="mlab" style="margin:2px 0 0">${LOCK&&LOCK.on?'학생은 방을 만들거나 들어갈 수 없어요. 관리자 비밀번호로 들어온 이 화면에서는 시험해 볼 수 있어요.':'누구나 방을 만들고 들어갈 수 있어요. 잠그면 지금 하고 있는 방도 모두 끝나요.'}</p></div><button class="${LOCK&&LOCK.on?'pri':'red'}" id="lockB" style="min-width:160px;min-height:50px;font-size:17px">${LOCK&&LOCK.on?'잠금 풀기':'게임 잠그기'}</button></div>
     <div class="card" style="width:auto"><h2>열려 있는 방</h2>${rooms.map(([c,r])=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="font-family:'Black Han Sans';font-size:24px;color:var(--gold)">${c}</b><span>${st[r.status]||r.status} · ${r.n||0}명 · 웨이브 ${r.wave||0}</span><button data-watch="${c}" style="margin-left:auto;min-height:34px">보기</button><button class="red" data-del="${c}" style="min-height:34px">닫기</button></div>`).join('')||'<p class="mlab">열린 방이 없어요.</p>'}<button id="home" style="width:100%;margin-top:12px">처음 화면으로</button></div>
     <div class="card" style="width:auto"><h2>반 전체 순위</h2><table><tr><th>#</th><th>팀</th><th class="r">버틴 웨이브</th><th class="r">시간</th></tr>${S2.map((s,i)=>`<tr><td>${i+1}</td><td>${(s.names||[]).map(esc).join(', ')}${s.win?' <span class="badge">승리</span>':''}</td><td class="r">${s.wave}</td><td class="r">${Math.floor(s.ms/60000)}분 ${Math.round(s.ms/1000)%60}초</td></tr>`).join('')||'<tr><td colspan="4" class="mlab">아직 기록이 없어요.</td></tr>'}</table><button class="red" id="clr" style="width:100%;margin-top:12px">기록 모두 지우기</button></div></div></div>`);
+    $('#lockB').onclick=async()=>{const on=!(LOCK&&LOCK.on);if(on&&!confirm('게임을 잠글까요? 지금 하고 있는 학생들도 모두 처음 화면으로 나가요.'))return;try{await DB.set('zd/lock',{on,at:DB.now()});LOCK={on,at:DB.now()};if(on){const ix=(await DB.get('zd/index'))||{};for(const c of Object.keys(ix)){await DB.set(`zd/rooms/${c}`,null);await DB.set(`zd/index/${c}`,null)}}toast(on?'잠갔어요':'잠금을 풀었어요');draw()}catch(e){toast('잠그지 못했어요. Firebase 규칙을 새로 붙여 넣었는지 확인해 주세요.')}};
     $('#home').onclick=home;$$('[data-watch]').forEach(b=>b.onclick=()=>spectate(b.dataset.watch));$$('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm(`${b.dataset.del}번 방을 닫을까요?`))return;await DB.set(`zd/rooms/${b.dataset.del}`,null);await DB.set(`zd/index/${b.dataset.del}`,null)});
     $('#clr').onclick=async()=>{if(confirm('반 전체 순위 기록을 모두 지울까요?'))await DB.set('zd/scores',null)}};
   unsub.push(DB.on('zd/index',v=>{idx=v||{};draw()}));unsub.push(DB.on('zd/scores',v=>{sc=v||{};draw()}))}
@@ -1198,12 +1207,13 @@ function spectate(c){clearSubs();role='spec';SPEC=true;specI=0;code=c;me={name:'
 function leaveSpec(){SPEC=false;stopGame();clearSubs();$('#hudMe').style.display='';$('#specBar').classList.remove('on');adminHome()}
 /* ===== 시작 ===== */
 const why=e=>{const m=String(e?.code||e?.message||e||'');if(/permission/i.test(m))return 'Firebase가 막았어요(PERMISSION_DENIED). 규칙 탭에 database.rules.json 내용을 붙여 넣고 [게시]를 눌렀는지 확인해 주세요.';if(/unauthorized-domain|auth\/operation-not-allowed|admin-restricted/i.test(m))return '이 주소가 Firebase 승인된 도메인에 없어요. Authentication → 설정 → 승인된 도메인에 지금 주소를 추가해 주세요.';if(/network|offline|fetch/i.test(m))return '인터넷 연결이 끊겼어요. 새로고침해 주세요.';return '문제가 생겼어요: '+m.slice(0,140)};
-window.addEventListener('unhandledrejection',e=>{console.error(e.reason);toast(why(e.reason))});
+window.addEventListener('unhandledrejection',e=>{console.error(e.reason);if(typeof lockOn==='function'&&lockOn()&&/permission/i.test(String(e.reason?.code||e.reason?.message||e.reason)))return;toast(why(e.reason))});
 window.addEventListener('error',e=>{if(e.message)toast(why(e.message))});
 (async()=>{if(location.protocol==='file:'&&!DEMO){ui(`<div class="screen"><div class="card"><h2>파일을 바로 열었어요</h2><p>이 파일은 컴퓨터에서 더블클릭하면 실행되지 않아요. Netlify에 올린 주소로 들어가 주세요. 혼자 시험할 때는 주소 끝에 <b>?demo</b>를 붙이면 돼요.</p></div></div>`);return}
   try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){ui(`<div class="screen"><div class="card"><h2>3D 화면을 불러오지 못했어요</h2><p>인터넷 연결을 확인하고 새로고침해 주세요. (cdn.jsdelivr.net 접속이 필요해요)</p></div></div>`);return}
   try{await Promise.race([initDB(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('Firebase 연결이 10초 넘게 안 돼요')),10000))])}catch(e){ui(`<div class="screen"><div class="card"><h2>연결하지 못했어요</h2><p>${esc(why(e))}</p><p class="mlab">${esc(e.code||e.message||e)}</p></div></div>`);return}me.uid=DB.uid;
-  const c=params.get('room');home();if(c)$('#cd').value=c})();
+  try{LOCK=await DB.get('zd/lock')}catch(e){LOCK=null}DB.on('zd/lock',v=>{LOCK=v;applyLock()},()=>{});
+  const c=params.get('room');home();if(c&&$('#cd'))$('#cd').value=c})();
 window.__zd={get G(){return G},get mouse(){return mouse},get bullets(){return bullets},get zs(){return zs},get S(){return S},get world(){return world},get myP(){return myP},get players(){return players}};
 </script>
 </body>
