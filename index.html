@@ -271,29 +271,29 @@ const UPS={
 const ENH=[{p:.95,c:1},{p:.9,c:1},{p:.8,c:2},{p:.7,c:2,dn:.3},{p:.6,c:3,dn:.4},{p:.5,c:3,dn:.4,bm:.02},{p:.4,c:4,dn:.45,bm:.03},{p:.32,c:4,dn:.5,bm:.04},{p:.25,c:5,dn:.5,bm:.05},{p:.18,c:6,dn:.5,bm:.06}];
 const RAR=[{n:'일반',c:'#adb5bd'},{n:'고급',c:'#51cf66'},{n:'희귀',c:'#4dabf7'},{n:'전설',c:'#ffc83d'},{n:'신화',c:'#d65cff'}];
 const WEAP={
- rifle:{nm:'기본 소총',r:0,dmg:8,rate:4,n:1,sp:.04,life:.7,pc:0},
- pistol:{nm:'녹슨 권총',r:0,dmg:9,rate:2.4,n:1,sp:.06,life:.6,pc:0,p:14},
- water:{nm:'물총',r:0,dmg:3,rate:8,n:1,sp:.1,life:.45,pc:0,slow:1,cone:1,p:10},
- sling:{nm:'새총',r:0,dmg:14,rate:1.6,n:1,sp:.02,life:.65,pc:0,p:9},
- nail:{nm:'못 총',r:0,dmg:5,rate:5,n:1,sp:.07,life:.55,pc:1,p:12},
- smg:{nm:'기관단총',r:1,dmg:5,rate:9,n:1,sp:.13,life:.6,pc:0,p:9},
- shotgun:{nm:'산탄총',r:1,dmg:5,rate:1.5,n:6,sp:.34,life:.38,pc:0,sfx:'shotgun',p:9},
- dual:{nm:'쌍권총',r:1,dmg:6,rate:7,n:1,sp:.1,life:.6,pc:0,p:6},
- bow:{nm:'석궁',r:1,dmg:24,rate:1.4,n:1,sp:0,life:.9,pc:2,p:6},
- sniper:{nm:'저격총',r:2,dmg:45,rate:.9,n:1,sp:0,life:1.2,pc:4,sfx:'shotgun',p:4},
- flame:{nm:'화염방사기',r:2,dmg:1.2,rate:16,n:3,sp:.2,life:.32,pc:2,slow:1,cone:1,p:4},
- tesla:{nm:'번개총',r:2,dmg:12,rate:4,n:1,sp:.03,life:.7,pc:0,chain:1,p:3.5},
- ice:{nm:'얼음총',r:2,dmg:12,rate:4.5,n:1,sp:.04,life:.7,pc:1,slow:2,p:3.5},
- minigun:{nm:'미니건',r:3,dmg:8,rate:9,n:1,sp:.1,life:.7,pc:0,p:3},
- rocket:{nm:'로켓포',r:3,dmg:40,rate:1,n:1,sp:0,life:.9,pc:0,boom:1,sfx:'shotgun',p:2.7},
- rail:{nm:'레일건',r:3,dmg:50,rate:1.2,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:2.3},
- bat:{nm:'야구 방망이',r:0,dmg:16,rate:2,n:1,sp:0,life:0,pc:0,melee:{r:85,arc:1.7},p:10},       // 근접: 앞쪽 부채꼴을 한 번에 때려요
- axe:{nm:'소방 도끼',r:1,dmg:30,rate:1.4,n:1,sp:0,life:0,pc:0,melee:{r:95,arc:1.9},p:7},
- saw:{nm:'전기톱',r:2,dmg:7,rate:9,n:1,sp:0,life:0,pc:0,melee:{r:80,arc:1.2},p:3.5},
- katana:{nm:'일본도',r:3,dmg:38,rate:2.2,n:1,sp:0,life:0,pc:0,melee:{r:115,arc:2.4},p:2.5},
- hammer:{nm:'천둥 망치',r:4,dmg:65,rate:.8,n:1,sp:0,life:0,pc:0,melee:{r:125,arc:6.3},slow:1,p:.6},
- laser:{nm:'레이저 캐논',r:4,dmg:55,rate:1.4,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:.8},  // 느리지만 한 줄을 전부 관통
- gold:{nm:'황금 대포',r:4,dmg:85,rate:.7,n:1,sp:0,life:1,pc:0,boom:1,sfx:'shotgun',p:.7}};  // 느리지만 크게 터짐
+ rifle:{nm:'기본 소총',r:0,dmg:9,rate:4,n:1,sp:.04,life:.7,pc:0},
+ pistol:{nm:'녹슨 권총',r:0,dmg:12,rate:2.4,n:1,sp:.06,life:.6,pc:0,p:9.16},
+ water:{nm:'물총',r:0,dmg:4,rate:8,n:1,sp:.1,life:.45,pc:0,slow:1,cone:1,p:6.55},
+ sling:{nm:'새총',r:0,dmg:18,rate:1.6,n:1,sp:.02,life:.65,pc:0,p:5.89},
+ nail:{nm:'못 총',r:0,dmg:6,rate:5,n:1,sp:.07,life:.55,pc:1,p:7.85},
+ smg:{nm:'기관단총',r:1,dmg:6,rate:9,n:1,sp:.13,life:.6,pc:0,p:7.78},
+ shotgun:{nm:'산탄총',r:1,dmg:6,rate:1.5,n:6,sp:.34,life:.38,pc:0,sfx:'shotgun',p:7.78},
+ dual:{nm:'쌍권총',r:1,dmg:7,rate:7,n:1,sp:.1,life:.6,pc:0,p:5.19},
+ bow:{nm:'석궁',r:1,dmg:28,rate:1.4,n:1,sp:0,life:.9,pc:2,p:5.19},
+ sniper:{nm:'저격총',r:2,dmg:52,rate:.9,n:1,sp:0,life:1.2,pc:4,sfx:'shotgun',p:4.32},
+ flame:{nm:'화염방사기',r:2,dmg:1.4,rate:16,n:3,sp:.2,life:.32,pc:2,slow:1,cone:1,p:4.32},
+ tesla:{nm:'번개총',r:2,dmg:14,rate:4,n:1,sp:.03,life:.7,pc:0,chain:1,p:3.78},
+ ice:{nm:'얼음총',r:2,dmg:14,rate:4.5,n:1,sp:.04,life:.7,pc:1,slow:2,p:3.78},
+ minigun:{nm:'미니건',r:3,dmg:9,rate:9,n:1,sp:.1,life:.7,pc:0,p:2.86},
+ rocket:{nm:'로켓포',r:3,dmg:44,rate:1,n:1,sp:0,life:.9,pc:0,boom:1,sfx:'shotgun',p:2.57},
+ rail:{nm:'레일건',r:3,dmg:55,rate:1.2,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:2.19},
+ bat:{nm:'야구 방망이',r:0,dmg:21,rate:2,n:1,sp:0,life:0,pc:0,melee:{r:85,arc:1.7},p:6.55},       // 근접: 앞쪽 부채꼴을 한 번에 때려요
+ axe:{nm:'소방 도끼',r:1,dmg:34,rate:1.4,n:1,sp:0,life:0,pc:0,melee:{r:95,arc:1.9},p:6.05},
+ saw:{nm:'전기톱',r:2,dmg:8,rate:9,n:1,sp:0,life:0,pc:0,melee:{r:80,arc:1.2},p:3.78},
+ katana:{nm:'일본도',r:3,dmg:42,rate:2.2,n:1,sp:0,life:0,pc:0,melee:{r:115,arc:2.4},p:2.38},
+ hammer:{nm:'천둥 망치',r:4,dmg:72,rate:.8,n:1,sp:0,life:0,pc:0,melee:{r:125,arc:6.3},slow:1,p:0.57},
+ laser:{nm:'레이저 캐논',r:4,dmg:61,rate:1.4,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:0.76},  // 느리지만 한 줄을 전부 관통
+ gold:{nm:'황금 대포',r:4,dmg:94,rate:.7,n:1,sp:0,life:1,pc:0,boom:1,sfx:'shotgun',p:0.67}};  // 느리지만 크게 터짐
 const COLORS=['#4dabf7','#ff922b','#f06595','#94d82d','#cc5de8'];
 /* 캐릭터 꾸미기: 옷 색 · 모자 · 모자 색 (대기실에서 골라요, 이 컴퓨터에 저장돼요) */
 const LOOK_COLORS=['#4dabf7','#1c7ed6','#22b8cf','#20c997','#94d82d','#fab005','#ff922b','#fa5252','#f06595','#cc5de8','#7950f2','#f1f3f5','#868e96','#343a40'];
@@ -308,7 +308,7 @@ function lookSVG(c,hat,hc){const H={none:'',helm:`<rect x="27" y="17" width="26"
 let me={name:'',uid:''},code='',room=null,players={},world=null,role='',unsub=[];
 let SPEC=false,specI=0,specName='',hidSince=0;const HZ={x:1000,y:845,r:44}; /* 회복 장소: 정비 시간에만, 한 곳에 한 명씩 초당 5 회복 (보스를 깬 뒤에는 인원수만큼) */
 const hzPos=n=>{if(n<=1)return [{x:HZ.x,y:HZ.y}];const out=[],a0=Math.PI*.18,a1=Math.PI*.82;for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(n-1);out.push({x:Math.round(BASE.x+Math.cos(a)*200),y:Math.round(BASE.y+Math.sin(a)*200)})}return out};
-const HURT=1.35; /* 좀비에게 받는 피해 배율 */
+const HURT=1.2; /* 좀비에게 받는 피해 배율 */
 const BITE=1.25; /* 좀비에게 닿거나 물릴 때만 추가로 25% 더 아파요 */
 const BLINK_CD=10000,BLINK_D=180; /* 점멸: 쿨타임 10초, 거리 180 */
 let blinkAt=-1e9,mySwing=-1e9,pendKB={};
@@ -362,6 +362,7 @@ function home(){stopGame();clearSubs();hostStop();S=null;world=null;role='';
   <input id="nm" maxlength="8" placeholder="이름 (예: 12 홍길동)" value="${esc(localStorage.getItem('zd-name')||'')}">
   <div class="row"><input id="cd" inputmode="numeric" maxlength="4" placeholder="방 코드 4자리" value="${esc(localStorage.getItem('zd-room')||'')}"><button class="pri" id="join">들어가기</button></div>
   <button id="make" style="width:100%;margin-top:10px">새 방 만들기 (방장)</button>
+  ${LOCK&&LOCK.on?'<p style="margin:10px 0 0;padding:8px;border-radius:10px;background:#5c0011;color:#ffd8d8;font-size:14px">🔒 지금 잠겨 있어요. 학생 화면은 막혀 있고, 관리자 비밀번호로 들어온 이 브라우저만 할 수 있어요.</p>':''}
   <p class="mlab" style="margin-top:16px">이동 WASD·방향키 · 마우스로 조준하고 누르고 있으면 쏴요 · 아이템 1·2·3<br>휴대폰은 왼쪽 조이스틱, 쏘기는 자동이에요</p>
   <button id="adm" style="margin-top:6px;background:transparent;color:var(--mute);min-height:30px;font-weight:400">관리자</button><p class="mlab" style="opacity:.45;margin:4px 0 0">버전 ${VER}</p></div></div>`);
   const nm=()=>{const v=$('#nm').value.trim().slice(0,8);if(!v){toast('이름을 넣어 주세요');return null}localStorage.setItem('zd-name',v);return v};
@@ -390,7 +391,7 @@ let myP=null,hb=0,hostWatch=0;
 const nkey=n=>String(n).replace(/[.#$\[\]\/\s]/g,'_')||'_';
 function keepTr(){if(!myP||!code)return;const v={tr:myP.tr,rr:myP.rr||0};DB.set(`zd/rooms/${code}/meta/kr/${nkey(myP.n)}`,v);try{localStorage.setItem(`zd-kr-${code}-${myP.n}`,JSON.stringify(v))}catch(e){}}
 function onMeta(){if(!room)return;if(room.status==='closed'){if(!inGame){toast('끝난 방이에요. 새 방을 만들어 주세요');home()}return}if((room.status==='play')&&!inGame)startGame();else if(room.status==='lobby'){if(inGame)stopGame();lobby()}else if(!inGame)lobby();if(room.host===DB.uid&&room.status==='play'&&!hostOn)hostStart()}
-let lobbyKey='';const VER='12.18';
+let lobbyKey='';const VER='12.18b';
 /* 대기실을 화면 크기에 맞춰 줄여서 스크롤 없이 한 화면에 */
 function fitLobby(){const c=$('#ui .card.lob');if(!c)return;c.style.zoom='';if(innerWidth<=700)return;const s=Math.min(1,(innerHeight-44)/c.offsetHeight,(innerWidth-40)/c.offsetWidth);if(s<1)c.style.zoom=Math.max(.5,s).toFixed(3)}
 addEventListener('resize',fitLobby);
@@ -402,7 +403,7 @@ function lobby(){if(inGame||!room)return;const L=alive();const isHost=room.host=
   <div class="col"><div class="look"><div class="pv" id="lkPv"></div><div class="opts"><p class="mlab">옷 색</p><div class="sw" id="lkC">${LOOK_COLORS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('')}</div>
   <p class="mlab">모자</p><div class="hats" id="lkH">${Object.entries(HATS).map(([k,n])=>`<button data-h="${k}">${n}</button>`).join('')}</div>
   <p class="mlab">모자 색</p><div class="sw" id="lkHC">${LOOK_COLORS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('')}</div></div></div>
-  <p class="mlab" style="margin:2px 4px">${WAVES}웨이브 보스까지 거점을 지키면 승리! 좀비가 떨군 코인·나무·철로 거점에서 업그레이드해요.</p></div>
+  <p class="mlab" style="margin:2px 4px">${WAVES}웨이브 보스까지 거점을 지키면 승리! 좀비가 떨군 코인·나무·철로 거점에서 업그레이드해요.<br><b style="color:#b8f34a">무기 강화는 무기를 바꾸거나 쓰러져도 그대로 유지돼요.</b></p></div>
   <div class="col"><div class="look"><div class="opts"><p class="mlab">스킬 고르기 (게임 중 E키)</p><div class="hats" id="skL">${Object.entries(SKILLS).map(([k,s])=>`<button data-s="${k}">${s.n}</button>`).join('')}</div><p class="skd" id="skD"></p>
   <p class="mlab">내 특성</p><div class="trs" id="trL"></div><button id="trR" style="min-height:34px;margin-top:6px"></button></div></div><p class="mlab" style="text-align:right;opacity:.5;margin:0">버전 ${VER}</p></div>
   </div></div>`);
@@ -443,7 +444,7 @@ function pack(s){return {...s,z:s.z.map(z=>[z.id,r1(z.x),r1(z.y),r1(z.hp),z.t,z.
 function unpack(w){const s=structuredClone(w);s.z=(w.z||[]).map(a=>{const z={id:a[0],x:a[1],y:a[2],hp:a[3],t:a[4],mh:a[5],cd:0};if(a[6])z.land=a[6];if(a[7])z.e=a[7];if(a[8])z.bf=1;return z});s.d=(w.d||[]).map(a=>({id:a[0],x:a[1],y:a[2],k:a[3],n:a[4],at:DB.now()}));s.k=(w.k||[]).map(a=>({id:a[0],x:a[1],y:a[2],tier:a[3]}));s.m=(w.m||[]).map(a=>({id:a[0],x:a[1],y:a[2]}));s.tu=(w.tu||[]).map(a=>({id:a[0],x:a[1],y:a[2],until:a[3],cd:0}));s.fx=[];s.inv=s.inv||{};s.st=s.st||{};s.rv=s.rv||{};s.up=s.up||{bar:0,tur:0,dmg:0,spd:0};return s}
 function rollW(by){const L=Object.entries(WEAP).filter(([k,w])=>w.p);let r=Math.random()*L.reduce((a,[,w])=>a+w.p,0),pick=L[0][0];for(const [k,w] of L){r-=w.p;if(r<=0){pick=k;break}}S.off=S.off||{};S.off[by]=pick;S.wlog=(S.wlog||[]).concat([[by,pick,DB.now(),1]]).slice(-10)}
 /* 무기 상자에서 나온 무기는 바로 바뀌지 않아요: 바꿀지(새 무기 +0) 그대로 쓸지 골라요 */
-function takeW(by,k){S.wpn=S.wpn||{};S.wpn[by]=k;S.wlv=S.wlv||{};S.wlv[by]=0;S.wlog=(S.wlog||[]).concat([[by,k,DB.now(),2]]).slice(-10)}
+function takeW(by,k){/* 강화 수치는 사람에게 붙어 있어서 무기를 바꿔도 그대로예요 */S.wpn=S.wpn||{};S.wpn[by]=k;S.wlog=(S.wlog||[]).concat([[by,k,DB.now(),2]]).slice(-10)}
 // 무기 상자: 웨이브를 깰 때마다 맵에 놓여요 (1명 1개 · 2~3명 2개 · 4~5명 3개, 보스 웨이브를 깨면 1개 더)
 function spawnWBoxes(){const n=pcount();let cnt=1+Math.floor(n/2)+(BOSSES[S.w]?1:0);const r=srand(room.seed+S.w*977);
   for(let i=0;i<cnt;i++){let x,y,tries=0;do{x=120+r()*(WW-240);y=120+r()*(WH-240);tries++}while(tries<50&&(dist(x,y,BASE.x,BASE.y)<320||dist(x,y,BASE.x,BASE.y)>820||(S.w+1>=CITY_W&&inBld(x,y,40))));S.k.push({id:S.nid++,x,y,tier:3})}}
@@ -456,7 +457,7 @@ function rollCard(){const R=Math.random();
   const n=Math.random()<.3?80:40;return {t:'c',n,r:n>40?2:1}}
 function dealCards(now){S.cards={};for(const [u,p] of alive())S.cards[u]=[rollCard(),rollCard(),rollCard()];S.pe=now+20000}
 function pcount(){return Math.max(1,alive().length)}
-function waveStart(){S.cards=null;S.hz=null;S.hzn=0;S.w++;S.ph='fight';S.allOut=0;S.rl=0;const n=pcount();S.maxP=Math.max(S.maxP||0,n);S.lives=S.maxP*LIVES_PER;const mul=n===1?.55:n===2?.82:.45+.25*n; /* 인원에 따른 좀비 수: 1명 0.55배 · 2명 0.82배 · 3명 1.2배 … 5명 1.7배 */S.spawnLeft=Math.round((9+S.w*5)*mul*.86);S.spawnNext=0;S.fl=FLOOD_WAVES[S.w]?1:0;if(S.fl)S.spawnLeft=Math.round(S.spawnLeft*2.6);S.bossQ=[...(BOSSES[S.w]||[])];S.bossNext=S.bossQ.length;S.waveAt=DB.now();S.pt=1.5;S.po=null;if(PORTAL_WAVES[S.w]!=null){const pp=[];let g=0;while(pp.length<4&&g++<500){const x=120+Math.random()*(WW-240),y=110+Math.random()*(WH-220);if(dist(x,y,BASE.x,BASE.y)<620)continue;if(pp.some(q=>dist(x,y,q[0],q[1])<380))continue;if(S.w>=CITY_W&&inBld(x,y,70))continue;pp.push([Math.round(x),Math.round(y)])}while(pp.length<4){const q=PORTALS[pp.length];pp.push([q.x,q.y])}S.pp=pp;const ph=Math.round(430*(1+.35*PORTAL_WAVES[S.w])*(.7+.15*n));S.po=[ph,ph,ph,ph];S.pmh=ph;S.spawnLeft=0}
+function waveStart(){S.cards=null;S.hz=null;S.hzn=0;S.w++;S.ph='fight';S.allOut=0;S.rl=0;const n=pcount();S.maxP=Math.max(S.maxP||0,n);S.lives=S.maxP*LIVES_PER;const mul=n===1?.55:n===2?.82:.45+.25*n; /* 인원에 따른 좀비 수: 1명 0.55배 · 2명 0.82배 · 3명 1.2배 … 5명 1.7배 */S.spawnLeft=Math.round((9+S.w*5)*mul*.76);S.spawnNext=0;S.fl=FLOOD_WAVES[S.w]?1:0;if(S.fl)S.spawnLeft=Math.round(S.spawnLeft*2.6);S.bossQ=[...(BOSSES[S.w]||[])];S.bossNext=S.bossQ.length;S.waveAt=DB.now();S.pt=1.5;S.po=null;if(PORTAL_WAVES[S.w]!=null){const pp=[];let g=0;while(pp.length<4&&g++<500){const x=120+Math.random()*(WW-240),y=110+Math.random()*(WH-220);if(dist(x,y,BASE.x,BASE.y)<620)continue;if(pp.some(q=>dist(x,y,q[0],q[1])<380))continue;if(S.w>=CITY_W&&inBld(x,y,70))continue;pp.push([Math.round(x),Math.round(y)])}while(pp.length<4){const q=PORTALS[pp.length];pp.push([q.x,q.y])}S.pp=pp;const ph=Math.round(430*(1+.35*PORTAL_WAVES[S.w])*(.7+.15*n));S.po=[ph,ph,ph,ph];S.pmh=ph;S.spawnLeft=0}
   const r=srand(room.seed+S.w*101);for(let i=0;i<2+(n>3?1:0);i++){const far=i>=2;let x,y;do{x=120+r()*(WW-240);y=120+r()*(WH-240)}while(dist(x,y,BASE.x,BASE.y)<(far?650:260)||(!far&&dist(x,y,BASE.x,BASE.y)>560)||(S.w>=CITY_W&&inBld(x,y,40)));S.k.push({id:S.nid++,x,y,tier:far?2:1})}
   {const nb=S.k.filter(k=>k.tier<3);if(nb.length>8){const drop=new Set(nb.slice(0,nb.length-8));S.k=S.k.filter(k=>!drop.has(k))}}}
 let z0=null;
@@ -470,7 +471,7 @@ function hostSim(dt){const now=DB.now();if(S.over)return;
   if(S.ph==='break'){{const n=BOSSES[S.w]?pcount():1,L=hzPos(n),A=alive().filter(([u,p])=>!p.down);S.hzn=n;const H=(S.hz&&S.hz.length===n)?S.hz.slice():L.map(()=>'');L.forEach((q,i)=>{const inZ=([u,p])=>dist(p.x,p.y,q.x,q.y)<HZ.r+8;if(H[i]&&A.some(e=>e[0]===H[i]&&inZ(e)))return;H[i]='';const c=A.filter(e=>inZ(e)&&!H.includes(e[0])).sort((a,b)=>dist(a[1].x,a[1].y,q.x,q.y)-dist(b[1].x,b[1].y,q.x,q.y))[0];if(c)H[i]=c[0]});S.hz=H}if(S.cards&&!Object.values(S.cards).some(v=>v)&&S.pe-now>2500)S.pe=now+2500;if(now>=S.pe){if(S.w>=WAVES){S.over=1;S.win=1;finish();return}waveStart()}return}
   // 좀비 나오기
   if(S.po&&S.po.some(h=>h>0)){ // 포탈이 살아 있는 동안 계속 몰려나와요
-    S.pt=(S.pt||0)-dt;if(S.pt<=0&&S.z.length<70){const k=PORTAL_WAVES[S.w];S.pt=Math.max(2,3.6-.4*k)*(k===0?1.43:1);/* 포탈: 일반 웨이브보다 확실히 많이 몰려나와요 (첫 포탈인 4웨이브는 조금 천천히) */const np=pcount(),pf=(np===1?.55:np===2?.82:.45+.25*np)/1.7;/* 인원이 적으면 포탈 좀비도 적게: 1명 약 1/3 · 2명 약 1/2 · 5명 그대로 */const PL=PPOS();S.po.forEach((h,i)=>{if(h<=0)return;const p=PL[i];const c0=3+Math.floor(Math.random()*(3+k*.8)),n=Math.max(1,Math.floor(c0*pf+Math.random()));for(let j=0;j<n;j++){const t=pickType(S.w);if(t==='r')spawnZ(t);else spawnZ(t,p.x+(Math.random()-.5)*60,p.y+(Math.random()-.5)*60)}S.fx.push({x:p.x,y:p.y,r:0,at:now,k:'portal'})})}}
+    S.pt=(S.pt||0)-dt;if(S.pt<=0&&S.z.length<70){const k=PORTAL_WAVES[S.w];S.pt=Math.max(2,3.6-.4*k)*(k===0?1.43:1);/* 포탈: 일반 웨이브보다 확실히 많이 몰려나와요 (첫 포탈인 4웨이브는 조금 천천히) */const np=pcount(),pf=(np===1?.55:np===2?.82:.45+.25*np)/1.7*.85;/* 인원이 적으면 포탈 좀비도 적게: 1명 약 1/3 · 2명 약 1/2 · 5명 그대로 */const PL=PPOS();S.po.forEach((h,i)=>{if(h<=0)return;const p=PL[i];const c0=3+Math.floor(Math.random()*(3+k*.8)),n=Math.max(1,Math.floor(c0*pf+Math.random()));for(let j=0;j<n;j++){const t=pickType(S.w);if(t==='r')spawnZ(t);else spawnZ(t,p.x+(Math.random()-.5)*60,p.y+(Math.random()-.5)*60)}S.fx.push({x:p.x,y:p.y,r:0,at:now,k:'portal'})})}}
   else if(S.fl){S.spawnNext-=dt;if(S.spawnLeft>0&&S.spawnNext<=0&&S.z.length<85){ /* 좀비 러시: 한쪽에서 떼로 쏟아져요. 체력은 40%라 한 방에 우수수 */
       const L=S.w<CITY_W?['n','f','f','n','x']:['o','d','d','o','x'],side=Math.floor(Math.random()*4),c=40+Math.random()*(side<2?WH-80:WW-80),g=Math.min(S.spawnLeft,4+Math.floor(Math.random()*4));
       for(let j=0;j<g;j++){const o=c+(Math.random()-.5)*160,x=side===0?20:side===1?WW-20:o,y=side===2?20:side===3?WH-20:o;const z=spawnZ(L[Math.floor(Math.random()*L.length)],Math.max(20,Math.min(WW-20,x)),Math.max(20,Math.min(WH-20,y)));if(z){z.hp=z.mh=Math.max(8,Math.round(z.mh*.4));if(Math.random()<.35)z.bf=1}}
@@ -599,10 +600,10 @@ function hostEv(e){if(!S||!e)return;const by=e.by;S.st[by]=S.st[by]||{k:0,r:0,o:
   if(e.t==='freeze'){const nw=DB.now();for(const z of S.z){if(dist(z.x,z.y,e.x,e.y)<210+ZT[z.t].r){if(BOSS[z.t])z.slow=nw+3000;else z.frz=nw+3000}}S.fx.push({x:e.x,y:e.y,r:210,at:nw,k:'frz'});return}
   if(e.t==='gift'){S.gift=S.gift||{};if(S.gift[by])return;S.gift[by]=1;const inv=S.inv[by]=S.inv[by]||[];if(inv.length<3&&ITEMS[e.k])inv.push(e.k);return}
   if(e.t==='cure'&&e.to){S.cure=S.cure||{};S.cure[e.to]=DB.now();return}
-  if(e.t==='die'){S.st[by].dd=(S.st[by].dd||0)+1;/* 쓰러지면 무기는 기본 총(+0)으로 돌아가요 */if(S.wpn)delete S.wpn[by];S.wlv=S.wlv||{};S.wlv[by]=0;S.deaths=(S.deaths||0)+1;if(S.lives&&S.deaths>S.lives&&!S.over){S.over=1;S.win=0;S.outOfLives=1;finish()}return}
+  if(e.t==='die'){S.st[by].dd=(S.st[by].dd||0)+1;/* 쓰러지면 무기는 기본 총으로 돌아가요 (강화 수치는 유지) */if(S.wpn)delete S.wpn[by];S.deaths=(S.deaths||0)+1;if(S.lives&&S.deaths>S.lives&&!S.over){S.over=1;S.win=0;S.outOfLives=1;finish()}return}
   if(e.t==='wpick'){const k=S.off&&S.off[by];if(!k)return;delete S.off[by];if(e.take)takeW(by,k);return}
   if(e.t==='card'){const L=S.cards&&S.cards[by];if(!L)return;S.cards[by]=0;const c=L[e.i];if(!c)return;
-    if(c.t==='w'){S.wpn=S.wpn||{};S.wpn[by]=c.k;S.wlv=S.wlv||{};S.wlv[by]=0;S.wlog=(S.wlog||[]).concat([[by,c.k,DB.now()]]).slice(-10)}
+    if(c.t==='w'){S.wpn=S.wpn||{};S.wpn[by]=c.k;S.wlog=(S.wlog||[]).concat([[by,c.k,DB.now()]]).slice(-10)}
     else if(c.t==='s'){S.scr=S.scr||{};S.scr[by]=(S.scr[by]||0)+c.n}else if(c.t==='i'){const inv=S.inv[by]=S.inv[by]||[];for(const k of c.k)if(inv.length<3)inv.push(k)}else if(c.t==='c')S.c+=c.n;return}
   if(e.t==='enh'){S.scr=S.scr||{};S.wlv=S.wlv||{};const lv=S.wlv[by]||0;if(lv>=ENH.length)return;const E=ENH[lv];if((S.scr[by]||0)<E.c)return;S.scr[by]-=E.c;
     const r=Math.random(),P0=Math.max(.05,Math.min(.99,E.p+Math.max(-.05,Math.min(.05,+e.luck||0))));let res,nl=lv;if(r<P0){res=1;nl=lv+1}else if(r<P0+(E.bm||0)){res=3;nl=0;if(S.wpn)delete S.wpn[by]}else if(Math.random()<(E.dn||0)){res=2;nl=lv-1}else res=0;
@@ -849,7 +850,7 @@ function onWorld(w){if(w.w==null||w.base==null)return;if(typeof w.z==='string')w
   if(lastBar!=null&&w.bar<lastBar-.3&&Math.random()<.35){const a=Math.random()*6.28;burst(BASE.x+Math.cos(a)*BAR_R,BASE.y+Math.sin(a)*BAR_R,1,4,['#9c6b3e','#5a3d22'],4,4)}lastBar=w.bar;
   if(prev&&prev.w!==w.w&&w.ph==='fight'){title(`WAVE ${w.w}`,w.w===WAVES?'FINAL':PORTAL_WAVES[w.w]!=null?'포탈 개방':FLOOD_WAVES[w.w]?'좀비 러시 — 쏟아진다!':BOSSES[w.w]?'보스 출현':w.w===CITY_W?'도시 진입':'',w.w===WAVES||BOSSES[w.w]?'#ff5a4e':PORTAL_WAVES[w.w]!=null?'#cc5de8':FLOOD_WAVES[w.w]?'#ff922b':'#ffffff');sfx('wave')}
   if(prev&&prev.ph==='fight'&&w.ph==='break'&&w.w%5===0)showStats(w);
-  if(prev&&prev.ph==='fight'&&w.ph==='break'){title('WAVE CLEAR','','#b8f34a');sfx('clear');if(myP.down){myP.down=0;myP.hp=MAXHP();myP.x=BASE.x;myP.y=BASE.y+95;cv.classList.remove('down');feed('기본 총으로 다시 일어났어요')}else myP.hp=Math.min(MAXHP(),myP.hp+30)}
+  if(prev&&prev.ph==='fight'&&w.ph==='break'){title('WAVE CLEAR','','#b8f34a');sfx('clear');if(myP.down){myP.down=0;myP.hp=MAXHP();myP.x=BASE.x;myP.y=BASE.y+95;cv.classList.remove('down');feed(myLv()?`기본 총으로 다시 일어났어요 (강화 +${myLv()} 유지)`:'기본 총으로 다시 일어났어요')}else myP.hp=Math.min(MAXHP(),myP.hp+30)}
   if(w.rv&&w.rv[DB.uid]&&myP.down&&w.rv[DB.uid]>myP.downAt){myP.down=0;myP.hp=35;feed('친구가 살려 줬어요! (기본 총)');sfx('rev');cv.classList.remove('down');burst(myP.x,myP.y,1,30,['#b8f34a','#4fd18b','#ffffff'],5,8)}
   if(w.over&&showResult.done!==w.start&&!showResult.on){showResult.on=1;showResult.done=w.start;if(w.win){sfx('clear');for(let i=0;i<4;i++)setTimeout(()=>burst(myP.x,myP.y,2,60,['#ffc83d','#ff5a4e','#4dabf7','#b8f34a','#ffffff'],9,12),i*250)}else{boom3(BASE.x,BASE.y,320);shake=1;sfx('lose');sfx('boom')}setTimeout(()=>{showResult(world||w);showResult.on=0},1600)}
   {const el=w.elog||[];if(eSeen<0)eSeen=el.reduce((a,e)=>Math.max(a,e[3]),0);else for(const [u,res,nl,at] of el){if(at<=eSeen)continue;eSeen=at;if(u===DB.uid){const wait=enhBusy?Math.max(0,900-(pn-enhBusy)):0;setTimeout(()=>revealE(res,nl),wait)}else if(res===1){if(nl>=6){ann(`${players[u]?.n||'친구'} +${nl} 강화 성공!`);sfx('gold',.5)}else feed(`${players[u]?.n||'친구'} +${nl} 강화 성공`)}else if(res===3)ann(`${players[u]?.n||'친구'}의 무기가 터졌어요!`,1)}}
@@ -1049,14 +1050,14 @@ function startRoll(){wbox.busy=1;wbox.res=0;wbox.at=performance.now();
 function revealW(k,offer){const W=WEAP[k],R=RAR[W.r],el=$('#wbox');wbox.busy=0;wbox.res=0;clearTimeout(wbox.to);
   const good=W.r>=2,bad=W.r===0;el.querySelectorAll('.puff').forEach(p=>p.remove());
   el.className='on '+(good?'gold'+(W.r===4?' myth':''):bad?'fizz':'mid');
-  el.querySelector('.card').innerHTML=`<div class="rk" style="color:${R.c}">${R.n}</div><div class="nm">${W.nm}</div><div class="ds">${wDesc(W)}${bad?'<br>꽝! 기본 소총보다 약해요':''}</div>${offer?(()=>{const cw=WEAP[myW()]||WEAP.rifle,lv=myLv();return `<div class="ch"><p>지금 무기: <b style="color:${RAR[cw.r].c}">${cw.nm}${lv?' +'+lv:''}</b>${lv?' · 바꾸면 새 무기는 +0':''}</p><button class="pri" id="wTake">바꾸기 (Y)</button><button id="wKeep">그대로 쓰기 (N)</button><i id="wCnt"></i></div>`})():''}`;
+  el.querySelector('.card').innerHTML=`<div class="rk" style="color:${R.c}">${R.n}</div><div class="nm">${W.nm}</div><div class="ds">${wDesc(W)}${bad?'<br>꽝! 기본 소총보다 약해요':''}</div>${offer?(()=>{const cw=WEAP[myW()]||WEAP.rifle,lv=myLv();return `<div class="ch"><p>지금 무기: <b style="color:${RAR[cw.r].c}">${cw.nm}${lv?' +'+lv:''}</b>${lv?` · <b style="color:#b8f34a">강화 +${lv}는 바꿔도 그대로 유지돼요</b>`:''}</p><button class="pri" id="wTake">바꾸기 (Y)</button><button id="wKeep">그대로 쓰기 (N)</button><i id="wCnt"></i></div>`})():''}`;
   if(offer)wOffer(el);
   if(bad)for(let i=0;i<10;i++){const p=document.createElement('div');p.className='puff';const a=Math.random()*6.28,d=90+Math.random()*150;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-50+'px');p.style.animationDelay=(Math.random()*.3).toFixed(2)+'s';el.appendChild(p)}
   sfx(good?(W.r>=3?'jackpot':'gold'):bad?'fizz':'mid');
   if(good){shake=Math.min(1,shake+.3);for(let i=0;i<(W.r>=3?3:1);i++)setTimeout(()=>burst(myP.x,myP.y,2.5,50,['#ffd24a','#fff3b0','#ffb300','#ffffff'],7,13),i*180)}
   else if(bad)burst(myP.x,myP.y,1.4,34,['#9b4dca','#6a2a91','#c9a3e0'],2.2,3.5,1.8);
   if(!offer)revealW.h=setTimeout(()=>el.className='',good?2800:2000)}
-let offerOn=0;function wOffer(el){offerOn=1;let left=12;const done=take=>{if(!offerOn)return;offerOn=0;clearInterval(wOffer.t);ev({t:'wpick',take:take?1:0});if(take){feed('무기를 바꿨어요');sfx('mid')}else feed('원래 무기를 그대로 써요');el.className=''};wOffer.done=done;
+let offerOn=0;function wOffer(el){offerOn=1;let left=12;const done=take=>{if(!offerOn)return;offerOn=0;clearInterval(wOffer.t);ev({t:'wpick',take:take?1:0});if(take){feed(myLv()?`무기를 바꿨어요 (강화 +${myLv()} 유지)`:'무기를 바꿨어요');sfx('mid')}else feed('원래 무기를 그대로 써요');el.className=''};wOffer.done=done;
   const stop=e=>e.stopPropagation();['wTake','wKeep'].forEach(id=>{const b=$('#'+id);b.onpointerdown=stop;b.onclick=e=>{e.stopPropagation();done(id==='wTake')}});
   const cnt=()=>{const c=$('#wCnt');if(c)c.textContent=`${left}초 뒤 그대로 써요`;if(left--<=0)done(false)};clearInterval(wOffer.t);cnt();wOffer.t=setInterval(cnt,1000)}
 function drawHUD(){if(!world)return;const w=world;$('#hWave').textContent=w.over?(w.win?'승리!':'거점 함락'):w.ph==='break'?(w.w===0?`준비하세요 ${Math.max(0,Math.ceil((w.pe-DB.now())/1000))}초`:`정비 시간 ${Math.max(0,Math.ceil((w.pe-DB.now())/1000))}초`):(w.po&&w.po.some(h=>h>0)?`웨이브 ${w.w} / ${WAVES} · 남은 포탈 ${w.po.filter(h=>h>0).length}개 · 좀비 ${(w.z||[]).length}`:`웨이브 ${w.w} / ${WAVES} · 남은 좀비 ${(w.z||[]).length+(w.spawnLeft||0)}`)+(w.rl&&w.ph==='fight'&&!w.over?` · 흥분 ${w.rl}단계`:'');
