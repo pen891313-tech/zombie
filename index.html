@@ -334,7 +334,7 @@ const TRAITS={
  god:{n:'불사신',d:'최대 체력 +60, 받는 피해 -20%',g:2,hp:60,hurt:.8},war:{n:'전쟁의 신',d:'총·근접 피해 +35%',g:2,gun:.35,mel:.35},storm:{n:'번개 손',d:'연사 +35%',g:2,rate:.35},
  slayer:{n:'보스 학살자',d:'보스에게 주는 피해 +60%',g:2,bossd:.6},pierce:{n:'관통의 달인',d:'총알이 좀비를 3마리 더 뚫고 지나가요',g:2,pcx:3},wind:{n:'바람의 아들',d:'이동 속도 +30%, 점멸 쿨타임 절반',g:2,spd:.3,blk:.5},
  sickly:{n:'비실비실',d:'체력 회복 절반',g:0,reg:.5},timid:{n:'소심함',d:'보스에게 주는 피해 -20%',g:0,bossd:-.2},dizzy:{n:'산만함',d:'스킬 쿨타임 +30%',g:0,skc:1.3}};
-function rollTraits(){const G1=Object.keys(TRAITS).filter(k=>TRAITS[k].g===1),G0=Object.keys(TRAITS).filter(k=>!TRAITS[k].g),GL=Object.keys(TRAITS).filter(k=>TRAITS[k].g===2),out=[];while(out.length<2){const r=Math.random(),L=r<.04&&!out.some(k=>TRAITS[k].g===2)?GL:r<.66?G1:G0;const k=L[Math.floor(Math.random()*L.length)];if(!out.includes(k))out.push(k)}return out}
+function rollTraits(){const G1=Object.keys(TRAITS).filter(k=>TRAITS[k].g===1),G0=Object.keys(TRAITS).filter(k=>!TRAITS[k].g),GL=Object.keys(TRAITS).filter(k=>TRAITS[k].g===2),out=[];while(out.length<2){const r=Math.random(),L=r<.01&&!out.some(k=>TRAITS[k].g===2)?GL:r<.66?G1:G0;const k=L[Math.floor(Math.random()*L.length)];if(!out.includes(k))out.push(k)}return out}
 let TM={};function calcTM(tr){const m={hp:0,spd:0,gun:0,rate:0,mel:0,inf:1,reg:1,blk:1,skc:1,luck:0,pick:1,rev:1,hurt:1,rng:1,boom:1,bossd:0,elid:0,adr:0,pcx:0,spr:1,gift:null};
   for(const k of tr||[]){const T=TRAITS[k];if(!T)continue;for(const f of ['hp','spd','gun','rate','mel','luck','bossd','elid','adr','pcx'])if(T[f])m[f]+=T[f];for(const f of ['inf','reg','blk','skc','pick','rev','hurt','rng','boom','spr'])if(T[f])m[f]*=T[f];if(T.gift)m.gift=T.gift}return m}
 const MAXHP=()=>100+(TM.hp||0);
