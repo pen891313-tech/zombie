@@ -261,7 +261,7 @@ const ZT={ // 좀비 종류: 반지름, 체력, 속도, 사람에게 주는 피�
  y:{r:15,hp:85,sp:60,pd:14,bd:6,c:'#862e9c',c2:'#e599f7',coin:3},          // 비명: 소리 질러 주변 좀비를 빠르게
  C:{r:48,hp:4230,sp:74,pd:55,bd:50,c:'#f08c00',c2:'#8fae6a',coin:40},      // 15웨이브 보스 철거반장
  G:{r:50,hp:3510,sp:62,pd:55,bd:48,c:'#5c3d24',c2:'#4d7a2e',coin:35},     // 10웨이브 보스 썩은 나무 거인
- B:{r:56,hp:6120,sp:82,pd:60,bd:55,c:'#2b1a24',c2:'#6b2d4a',coin:60}};     // 20웨이브 보스 좀비 왕
+ B:{r:56,hp:7800,sp:82,pd:60,bd:55,c:'#2b1a24',c2:'#6b2d4a',coin:60}};     // 20웨이브 보스 좀비 왕
 const ZINFO={x:['자폭 좀비','가까이 오면 터져요! 멀리서 쏘세요'],p:['침 뱉는 좀비','멀리서 침을 뱉어요. 날아오면 피하세요'],o:['회사원 좀비','도시에 사는 좀비예요'],d:['배달 좀비','아주 빨라요'],k:['공사장 좀비','단단하고 거점을 세게 부숴요'],r:['옥상 좀비','건물 위에서 떨어져요! 빨간 원을 피하세요'],a:['경찰 좀비','방패 때문에 약한 총알은 잘 안 들어가요'],h:['의사 좀비','주변 좀비를 치료해요. 먼저 잡으세요']};
 // 숲(1~10웨이브) 5종: 일반·빠른·탱커·자폭·침 / 도시(11~20웨이브) 6종: 회사원·배달·공사장·옥상·경찰·의사
 function pickType(w){const L=w<CITY_W?[['n',50],['f',25],['t',w>=2?10+2.5*w:0],['x',w>=2?8:0],['p',w>=3?8:0],['s',w>=6?7:0],['g',w>=7?7:0]]:[['o',45],['d',22],['k',10+2*(w-CITY_W)],['r',9],['a',w>=12?10:0],['h',w>=13?6:0],['v',w>=14?8:0],['y',6],['x',5],['p',5],['s',5],['g',5]];/* 한 번 나온 특수 좀비는 그 뒤로도 계속 나와요 (숲 특수 좀비는 도시에서도) */let r=Math.random()*L.reduce((a,b)=>a+b[1],0);for(const [k,v] of L){r-=v;if(r<=0)return k}return L[0][0]}
@@ -276,7 +276,10 @@ const UPS={
 /* 무기: 공용 코인으로 무기 상자를 열면 랜덤으로 나와요 (기본 소총보다 나쁜 것도 있어요)
    dmg 한 발 피해, rate 1초에 몇 번, n 한 번에 나가는 총알, sp 퍼짐, life 사거리(초), pc 관통(몇 마리까지), slow 맞으면 느려짐 */
 /* 무기 강화(개인): 강화 주문서를 써서 +1~+10. 단계가 오를수록 확률은 낮아지고 주문서는 많이 들어요.
-   p 성공, dn 실패했을 때 한 단계 떨어질 확률, bm 터질 확률(터지면 무기가 사라지고 기본 소총으로 돌아가요). 한 단계마다 공격력 +8% */
+   p 성공, dn 실패했을 때 한 단계 떨어질 확률, bm 터질 확률(터지면 무기가 사라지고 기본 소총으로 돌아가요). 공격력: +1~+5는 한 단계마다 +8%, +6~+10은 +5% (+10이면 +65%) */
+const enhB=lv=>lv<=5?.08*lv:.4+.05*(lv-5);
+/* 공격 보너스는 곱하지 않고 더해요: 공격 훈련 + 강화 + 공격력 스탯. (곱하면 다 올렸을 때 너무 세져요) */
+const atkM=()=>1+.08*up().dmg+enhB(myLv())+.03*(PS().a||0);
 const ENH=[{p:.95,c:1},{p:.9,c:1},{p:.8,c:2},{p:.7,c:2,dn:.3},{p:.6,c:3,dn:.4},{p:.5,c:3,dn:.4,bm:.02},{p:.4,c:4,dn:.45,bm:.03},{p:.32,c:4,dn:.5,bm:.04},{p:.25,c:5,dn:.5,bm:.05},{p:.18,c:6,dn:.5,bm:.06}];
 const RAR=[{n:'일반',c:'#adb5bd'},{n:'고급',c:'#51cf66'},{n:'희귀',c:'#4dabf7'},{n:'전설',c:'#ffc83d'},{n:'신화',c:'#d65cff'}];
 const WEAP={
@@ -303,15 +306,15 @@ const WEAP={
  acid:{nm:'산성 분무기',r:2,dmg:1.6,rate:12,n:3,sp:.18,life:.36,pc:3,cone:1,p:2.86},
  plasma:{nm:'플라즈마 소총',r:3,dmg:20,rate:4,n:1,sp:.03,life:.9,pc:2,chain:1,p:1.62},
  scythe:{nm:'사신의 낫',r:3,dmg:40,rate:1.8,n:1,sp:0,life:0,pc:0,melee:{r:135,arc:3.6},slow:1,p:1.62},
- thunder:{nm:'폭풍 번개총',r:4,dmg:20,rate:5,n:1,sp:.02,life:.95,pc:2,chain:1,slow:1,p:0.37},
- nova:{nm:'블랙홀 포',r:4,dmg:52,rate:.8,n:1,sp:0,life:1,pc:0,boom:1,slow:2,sfx:'shotgun',p:0.37},
+ thunder:{nm:'폭풍 번개총',r:4,dmg:18,rate:5,n:1,sp:.02,life:.95,pc:2,chain:1,slow:1,p:0.37},
+ nova:{nm:'블랙홀 포',r:4,dmg:46,rate:.8,n:1,sp:0,life:1,pc:0,boom:1,slow:2,sfx:'shotgun',p:0.37},
  bat:{nm:'야구 방망이',r:0,dmg:21,rate:2,n:1,sp:0,life:0,pc:0,melee:{r:85,arc:1.7},p:5.48},       // 근접: 앞쪽 부채꼴을 한 번에 때려요
  axe:{nm:'소방 도끼',r:1,dmg:34,rate:1.4,n:1,sp:0,life:0,pc:0,melee:{r:95,arc:1.9},p:4.3},
  saw:{nm:'전기톱',r:2,dmg:8,rate:9,n:1,sp:0,life:0,pc:0,melee:{r:80,arc:1.2},p:2.7},
  katana:{nm:'일본도',r:3,dmg:42,rate:2.2,n:1,sp:0,life:0,pc:0,melee:{r:115,arc:2.4},p:1.61},
- hammer:{nm:'천둥 망치',r:4,dmg:72,rate:.8,n:1,sp:0,life:0,pc:0,melee:{r:125,arc:6.3},slow:1,p:0.36},
- laser:{nm:'레이저 캐논',r:4,dmg:61,rate:1.4,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:0.47},  // 느리지만 한 줄을 전부 관통
- gold:{nm:'황금 대포',r:4,dmg:94,rate:.7,n:1,sp:0,life:1,pc:0,boom:1,sfx:'shotgun',p:0.42}};  // 느리지만 크게 터짐
+ hammer:{nm:'천둥 망치',r:4,dmg:63,rate:.8,n:1,sp:0,life:0,pc:0,melee:{r:125,arc:6.3},slow:1,p:0.36},
+ laser:{nm:'레이저 캐논',r:4,dmg:54,rate:1.4,n:1,sp:0,life:1.1,pc:99,sfx:'shotgun',p:0.47},  // 느리지만 한 줄을 전부 관통
+ gold:{nm:'황금 대포',r:4,dmg:83,rate:.7,n:1,sp:0,life:1,pc:0,boom:1,sfx:'shotgun',p:0.42}};  // 느리지만 크게 터짐
 const COLORS=['#4dabf7','#ff922b','#f06595','#94d82d','#cc5de8'];
 /* 캐릭터 꾸미기: 옷 색 · 모자 · 모자 색 (대기실에서 골라요, 이 컴퓨터에 저장돼요) */
 const LOOK_COLORS=['#4dabf7','#1c7ed6','#22b8cf','#20c997','#94d82d','#fab005','#ff922b','#fa5252','#f06595','#cc5de8','#7950f2','#f1f3f5','#868e96','#343a40'];
@@ -327,7 +330,7 @@ let me={name:'',uid:''},code='',room=null,players={},world=null,role='',unsub=[]
 let SPEC=false,specI=0,specName='',hidSince=0;const HZ={x:1000,y:845,r:44}; /* 회복 장소: 정비 시간에만, 한 곳에 한 명씩 초당 5 회복 (보스를 깬 뒤에는 인원수만큼) */
 const hzPos=n=>{if(n<=1)return [{x:HZ.x,y:HZ.y}];const out=[],a0=Math.PI*.18,a1=Math.PI*.82;for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(n-1);out.push({x:Math.round(BASE.x+Math.cos(a)*200),y:Math.round(BASE.y+Math.sin(a)*200)})}return out};
 const HURT=1.2; /* 좀비에게 받는 피해 배율 */
-const BDM=.6; /* 보스 기술 피해 배율 (1이면 원래대로, 0.8이면 20% 덜 아파요) */
+let BDM=.6; /* 보스 기술 피해 배율 (1이면 원래대로, 0.8이면 20% 덜 아파요). 20웨이브 좀비 왕은 0.85 */
 const BITE=1.25; /* 좀비에게 닿거나 물릴 때만 추가로 25% 더 아파요 */
 const BLINK_CD=10000,BLINK_D=180; /* 점멸: 쿨타임 10초, 거리 180 */
 let blinkAt=-1e9,mySwing=-1e9,pendKB={};
@@ -417,7 +420,7 @@ let myP=null,hb=0,hostWatch=0;
 const nkey=n=>String(n).replace(/[.#$\[\]\/\s]/g,'_')||'_';
 function keepTr(){if(!myP||!code)return;const v={tr:myP.tr,rr:myP.rr||0};DB.set(`zd/rooms/${code}/meta/kr/${nkey(myP.n)}`,v);try{localStorage.setItem(`zd-kr-${code}-${myP.n}`,JSON.stringify(v))}catch(e){}}
 function onMeta(){if(!room)return;if(room.status==='closed'){if(!inGame){toast('끝난 방이에요. 새 방을 만들어 주세요');home()}return}if((room.status==='play')&&!inGame)startGame();else if(room.status==='lobby'){if(inGame)stopGame();lobby()}else if(!inGame)lobby();if(room.host===DB.uid&&room.status==='play'&&!hostOn)hostStart()}
-let lobbyKey='';const VER='12.23c';
+let lobbyKey='';const VER='12.23e';
 /* 대기실을 화면 크기에 맞춰 줄여서 스크롤 없이 한 화면에 */
 function fitLobby(){const c=$('#ui .card.lob');if(!c)return;c.style.zoom='';if(innerWidth<=700)return;const s=Math.min(1,(innerHeight-44)/c.offsetHeight,(innerWidth-40)/c.offsetWidth);if(s<1)c.style.zoom=Math.max(.5,s).toFixed(3)}
 addEventListener('resize',fitLobby);
@@ -550,6 +553,10 @@ function hostSim(dt){const now=DB.now();if(S.over)return;
 //  체력 40% 아래면 화가 나서 빨라지고 기술을 자주 써요
 const MELEE={b:{k:'claw',r:150,w:.55},G:{k:'sweep',r:175,w:.8},C:{k:'hammer',r:230,w:.7},B:{k:'claw3',r:165,w:.35}};
 function bossAct(z,dt,now,tp,tx,ty,P){const T=ZT[z.t];
+  /* 좀비 왕 3페이즈: 체력 30%와 12%에서 '왕의 수호대'를 불러요. 수호대가 살아 있는 동안 왕은 피해를 85% 덜 받아요 */
+  if(z.t==='B'){const guards=()=>{const np=pcount(),n=np===1?2:np===2?3:4;for(let i=0;i<n;i++){const a=i/n*6.28+Math.random()*.5,r=130+Math.random()*40,o={x:Math.max(40,Math.min(WW-40,z.x+Math.cos(a)*r)),y:Math.max(40,Math.min(WH-40,z.y+Math.sin(a)*r))};pushOut(o,ZT.k.r+4,true);const hh=Math.round(ZT.k.hp*4.2);S.z.push({id:S.nid++,x:o.x,y:o.y,t:'k',hp:hh,mh:hh,cd:0,bf:0,e:'shield',guard:1})}S.fx.push({x:z.x,y:z.y,r:3,at:now,k:'p3'})};
+    if(!z.p3&&z.hp<z.mh*.3){z.p3=1;guards()}else if(z.p3===1&&z.hp<z.mh*.12){z.p3=2;guards()}
+    S.bsh=S.z.some(q=>q.guard&&q.hp>0)?1:0}
   if(z.hp<z.mh*.4&&!z.rage){z.rage=1;S.fx.push({x:z.x,y:z.y,r:{b:1,C:2,B:3,G:4}[z.t]||0,at:now,k:'rage'})}
   const hitBar=(x,y,r,d)=>{const db=dist(x,y,BASE.x,BASE.y);if(S.bar>0&&db<BAR_R+r)S.bar=Math.max(0,S.bar-d);else if(db<BASE.r+r)S.base=Math.max(0,S.base-d/2)};
   const add=(tt,n,x,y)=>{{const np=pcount();if(n===4)n=np===1?2:np===2?3:4}/* 소환 수: 혼자 2마리 · 둘이 3마리 · 3명 이상 4마리 */n=Math.min(n,Math.max(0,17-S.z.length));/* 맵에 좀비가 많으면 덜 불러요 (최대 16마리 + 보스) */for(let i=0;i<n;i++){const t2=tt[i%tt.length],hh=Math.round(ZT[t2].hp*(1+.2*Math.min(S.w-1,9)+.12*Math.max(0,S.w-10)));const a=Math.random()*6.28,r=70+Math.random()*60,o={x:Math.max(40,Math.min(WW-40,x+Math.cos(a)*r)),y:Math.max(40,Math.min(WH-40,y+Math.sin(a)*r))};pushOut(o,ZT[t2].r+4,S.w>=CITY_W);S.z.push({id:S.nid++,x:o.x,y:o.y,t:t2,hp:hh,mh:hh,cd:0,bf:t2==='k'||Math.random()<.3?1:0})}if(n)S.fx.push({x,y,r:0,at:now,k:'portal'})};
@@ -572,7 +579,7 @@ function bossAct(z,dt,now,tp,tx,ty,P){const T=ZT[z.t];
   // 가까우면 근접 공격
   z.mc=(z.mc||0)+dt;if(tp&&dp<MELEE[z.t].r-10&&z.mc>(z.rage?.9:1.3)){z.mc=0;melee();return true}
   z.sk=(z.sk||0)+dt;
-  if(z.sk>(z.rage?2.4:3.5)){/* 보스 스킬 간격: 3.5초, 2페이즈 2.4초 */z.sk=0;const R=Math.random();
+  if(z.sk>(z.p3?1.7:z.rage?2.4:3.5)){/* 보스 스킬 간격: 3.5초, 2페이즈 2.4초, 좀비 왕 3페이즈 1.7초 */z.sk=0;const R=Math.random();
     const charge=()=>{const d=dist(z.x,z.y,tx,ty)||1;z.dx=(tx-z.x)/d;z.dy=(ty-z.y)/d;z.act='chW';z.at=.4;S.fx.push({x:z.x,y:z.y,r:0,at:now,k:'chW',tx:z.x+z.dx*560,ty:z.y+z.dy*560})};
     const near=(n,sp)=>{const L=P.length?P.map(([u,p])=>[p.x,p.y]):[[BASE.x,BASE.y]];const out=[];for(let i=0;i<n;i++){const [px,py]=L[i%L.length];out.push([px+(i<L.length?0:(Math.random()-.5)*sp),py+(i<L.length?0:(Math.random()-.5)*sp)])}return out};
     if(z.t==='b'){ // 짐승: 돌진 · 울부짖기 · 가시 난사
@@ -594,7 +601,7 @@ function bossAct(z,dt,now,tp,tx,ty,P){const T=ZT[z.t];
       else if(R<.8){near(z.rage?7:5,380).forEach(([x,y],i)=>{S.fx.push({x,y,r:i,at:now,k:'beam'});setTimeout(()=>{if(S)hitBar(x,y,65,12)},1100)});z.act='wait';z.at=.7}
       else{for(let i=0;i<3;i++)S.fx.push({x:z.x,y:z.y,r:i,at:now,k:'quake',tx:110+i*95,ty:20+i*95});z.act='wait';z.at=1.6}}
     else{ // 좀비 왕: 왕의 심판(즉사) · 점프 · 독 폭탄 · 공허 흡인(당기고 폭발) · 왕의 부름 · 흡혈 · 그림자 분신
-      if(P.length&&R<(z.rage?.09:.06)){const p=P[Math.floor(Math.random()*P.length)][1];S.fx.push({x:p.x,y:p.y,r:120,at:now,k:'doom'});z.act='wait';z.at=1.4}
+      if(P.length&&R<(z.p3?.12:z.rage?.09:.06)){const L=[...P].sort(()=>Math.random()-.5).slice(0,z.p3?2:1);for(const [,p] of L)S.fx.push({x:p.x,y:p.y,r:120,at:now,k:'doom'});z.act='wait';z.at=1.4}/* 3페이즈에는 왕의 심판이 2명에게 동시에 */
       else if(P.length&&R<.3){const p=P[Math.floor(Math.random()*P.length)][1];z.jx=z.x;z.jy=z.y;z.jtx=p.x;z.jty=p.y;z.act='jump';z.at=1.2;S.fx.push({x:z.x,y:z.y,r:0,at:now,k:'jump',tx:p.x,ty:p.y})}
       else if(R<.44){for(let i=0;i<10;i++){const a=i/10*Math.PI*2+(z.rage?.3:0),d=260+Math.random()*120;S.fx.push({x:z.x,y:z.y,r:i,at:now,k:'spit',tx:z.x+Math.cos(a)*d,ty:z.y+Math.sin(a)*d})}z.act='wait';z.at=.6}
       else if(R<.6){S.fx.push({x:z.x,y:z.y,r:220,at:now,k:'vpull'});z.act='wait';z.at=1.5}
@@ -605,7 +612,7 @@ function bossAct(z,dt,now,tp,tx,ty,P){const T=ZT[z.t];
   return false}
 function zExplode(z){if(z.blown)return;z.blown=1;z.hp=0;S.fx.push({x:z.x,y:z.y,r:90,at:DB.now(),k:'zboom'});for(const o of S.z)if(o!==z&&o.hp>0&&dist(o.x,o.y,z.x,z.y)<90+ZT[o.t].r)dmgZ(o,40,null);
   const db=dist(z.x,z.y,BASE.x,BASE.y);if(S.bar>0&&db<BAR_R+80)S.bar=Math.max(0,S.bar-40);else if(db<BASE.r+80)S.base=Math.max(0,S.base-25)}
-function dmgZ(z,dmg,by,raw){if(!raw&&armOf(z))dmg=Math.max(dmg*.25,dmg-armOf(z));if(by){const s=S.st[by]=S.st[by]||{k:0,r:0,o:0};const real=Math.min(dmg,Math.max(0,z.hp));s.d=(s.d||0)+real;if(BOSS[z.t])s.bd=(s.bd||0)+real}z.hp-=dmg;if(z.hp<=0&&by&&!z.cnt){z.cnt=1;S.st[by].k++}}
+function dmgZ(z,dmg,by,raw){if(z.t==='B'&&S.bsh)dmg*=.15;if(!raw&&armOf(z))dmg=Math.max(dmg*.25,dmg-armOf(z));if(by){const s=S.st[by]=S.st[by]||{k:0,r:0,o:0};const real=Math.min(dmg,Math.max(0,z.hp));s.d=(s.d||0)+real;if(BOSS[z.t])s.bd=(s.bd||0)+real}z.hp-=dmg;if(z.hp<=0&&by&&!z.cnt){z.cnt=1;S.st[by].k++}}
 function boom(x,y,rad,dmg,by){for(const z of S.z){const d=dist(x,y,z.x,z.y);if(d<rad+ZT[z.t].r)dmgZ(z,dmg*(1-.4*d/rad),by)}S.fx.push({x,y,r:rad,at:DB.now(),k:'boom'})}
 function dropLoot(z){const T=ZT[z.t];if((z.t==='x'||z.e==='boom')&&!z.blown)zExplode(z);
   if(z.e&&!z.noLoot){S.k.push({id:S.nid++,x:z.x,y:z.y,tier:4});S.d.push({id:S.nid++,x:z.x+20,y:z.y,k:'s',n:1,at:DB.now()})}
@@ -905,6 +912,7 @@ function onFx(f){const [x,y,r,at,k,tx,ty]=f;
   if(k==='slam'){boom3(x,y,r);sfx('boom',Math.max(.4,near(x,y)));shakeAt(x,y,1.2);burst(x,y,.3,50,['#a0577c','#7a3b5a','#d9c2a0'],14,4,1.3);if(!myP.down&&dist(myP.x,myP.y,x,y)<r+16){myP.hp-=hurtM()*BDM*32;hurtLv=1;sfx('hurt')}}
   if(k==='chW'){warns.push({k:'l',x,y,tx,ty,t0:performance.now(),dur:1050,wind:400});sfx('beep')}
   if(k==='rage'){title('PHASE 2',['','숲의 보스','철거반장','좀비 왕','썩은 나무 거인'][r]||'','#ff3b2f');sfx('boss');shake=Math.min(1,shake+.5);burst(x,y,2,50,['#ff3b2f','#ff8a5c','#ffffff'],9,10,1.3)}
+  if(k==='p3'){title('PHASE 3','왕의 수호대를 먼저 쓰러뜨리세요','#b197fc');sfx('boss');sfx('boss',.7);shake=1;burst(x,y,2,70,['#b197fc','#74c0fc','#ffffff'],10,12,1.4)}
   if(k==='beam'){warns.push({k:'c',x,y,r:65,t0:performance.now(),dur:1100});cars.push({x,y,tx:x,ty:y,t0:performance.now(),dur:1100,m:null,col:'#868e96',beam:1})}
   if(k==='quake'){warns.push({k:'ring',x,y,r:tx,ri:ty,t0:performance.now(),dur:650+r*380,dmg:24,melee:'quake'})}
   if(k==='drainW'){warns.push({k:'c',x,y,r,t0:performance.now(),dur:1000});sfx('boss',.6*near(x,y))}
@@ -945,7 +953,7 @@ const up=()=>world?.up||{bar:0,tur:0,dmg:0,spd:0};
 const myW=()=>(world&&world.wpn&&world.wpn[DB.uid])||'rifle';
 const myLv=()=>(world&&world.wlv&&world.wlv[DB.uid])||0,myScr=()=>(world&&world.scr&&world.scr[DB.uid])||0;
 let eSeen=-1,pull=null,enhBusy=0;
-function step(dt){if(!world||!G)return;const now=DB.now(),pn=performance.now();
+function step(dt){if(!world||!G)return;BDM=world.w>=20?.85:.6;const now=DB.now(),pn=performance.now();
   if(SPEC){const L=[...others.entries()].filter(([u,o])=>fresh(players[u])&&o.p).sort((a,b)=>a[0]<b[0]?-1:1);if(L.length){const i=((specI%L.length)+L.length)%L.length;myP.x=L[i][1].x;myP.y=L[i][1].y;specName=players[L[i][0]]?.n||'-'}else specName='-';myP.down=1;myP.f=0}
   let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(joy.on){mx=joy.x;my=joy.y}
   const m=Math.hypot(mx,my);const sp=210*(1+.04*up().spd)*(1+(TM.spd||0))*(1+.03*(PS().s||0))*(buffs.spd>now?1.45:1)*(buffs.slow>now?.5:1);moving=!myP.down&&m>.1;
@@ -969,7 +977,7 @@ function step(dt){if(!world||!G)return;const now=DB.now(),pn=performance.now();
   else{G.v2.set(mouse.x/innerWidth*2-1,-(mouse.y/innerHeight)*2+1);G.ray.setFromCamera(G.v2,G.cam);if(G.ray.ray.intersectPlane(G.plane,G.v)){aimX=G.v.x/K;aimY=G.v.z/K}}
   mouse.wx=aimX;mouse.wy=aimY;myP.a=Math.atan2(aimY-myP.y,aimX-myP.x);myP.f=firing&&!myP.down?1:0;
   const W0=WEAP[myW()]||WEAP.rifle,W={...W0,sp:W0.sp*(TM.spr||1),life:W0.life*(TM.rng||1)};const rate=1/(W.rate*(1+.03*up().dmg)*(1+(TM.rate||0))*(1+.04*(PS().r||0))*(buffs.berserk>now?2:1));
-  if(myP.f&&pn-lastFire>rate*1000&&W.melee){lastFire=pn-lastFire<rate*2000?lastFire+rate*1000:pn;const M=W.melee,dm0=W.dmg*(1+.08*up().dmg)*(1+.08*myLv())*(1+(TM.mel||0))*(1+.03*(PS().a||0))*myDmgM();let hits=0;
+  if(myP.f&&pn-lastFire>rate*1000&&W.melee){lastFire=pn-lastFire<rate*2000?lastFire+rate*1000:pn;const M=W.melee,dm0=W.dmg*atkM()*(1+(TM.mel||0))*myDmgM();let hits=0;
     for(const z of zs.values()){if(z.dead||air(z,pn))continue;const T=ZT[z.t],dx=z.x-myP.x,dy=z.y-myP.y,d=Math.hypot(dx,dy);if(d>M.r+T.r)continue;let da=Math.atan2(dy,dx)-myP.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>M.arc/2&&d>T.r+10)continue;
       const AR=armOf(z),dmx=dm0*(BOSS[z.t]?1+(TM.bossd||0):1)*(z.e?1+(TM.elid||0):1),dm=AR?Math.max(dmx*.25,dmx-AR):dmx;pendHits[z.id]=(pendHits[z.id]||0)+dm;if(W.slow)pendSlow[z.id]=Math.max(pendSlow[z.id]||0,W.slow);z.pend=(z.pend||0)+dm;z.flash=1;hits++;const kb=(BOSS[z.t]?3:z.t==='t'||z.t==='k'?8:16)*(d?1/d:0);z.kbx+=dx*kb*1.1;z.kby+=dy*kb*1.1;{/* 넉백: 살짝만 밀려나요 (빠른 무기도 0.1초에 한 번만 밀림) */const push=(BOSS[z.t]?0:z.t==='t'||z.t==='k'||z.e?8:20)*(W.dmg>=30?1.25:1),ux=d?dx/d:0,uy=d?dy/d:0;if(push&&!pendKB[z.id])pendKB[z.id]=[ux*push,uy*push]}
       if(dm>=5||Math.random()<.3)texts.push({x:z.x,y:z.y,h:2.3*T.r/14,t:pn,txt:String(Math.round(dm)),col:dm>=40?'#ffc83d':'#ffffff',dx:(Math.random()-.5)*24,dmg:1});if(z.hp-z.pend<=0){z.dead=1;z.deadAt=pn;killFx(z,true)}}
@@ -981,7 +989,7 @@ function step(dt){if(!world||!G)return;const now=DB.now(),pn=performance.now();
     let aA=myP.a;if(!W.cone){const rg=(W.boom?620:W.pc>50?1500:800)*W.life;let bs=1e9;for(const z of zs.values()){if(z.dead||air(z,pn))continue;const dx=z.x-myP.x,dy=z.y-myP.y,d=Math.hypot(dx,dy);if(d>rg+ZT[z.t].r||d<1||(z.t==='v'&&d>240))continue;let da=Math.atan2(dy,dx)-myP.a;da=Math.atan2(Math.sin(da),Math.cos(da));const tol=.23+Math.atan2(ZT[z.t].r,d);if(Math.abs(da)>tol)continue;const sc=Math.abs(da)*600+d*.15;if(sc<bs){bs=sc;aA=myP.a+da}}
       if(world.po)PPOS().forEach((p,i)=>{if(!(world.po[i]>0))return;const d=dist(myP.x,myP.y,p.x,p.y);if(d>rg+58)return;let da=Math.atan2(p.y-myP.y,p.x-myP.x)-myP.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)<.23+Math.atan2(58,d)&&Math.abs(da)*600+d*.15<bs){bs=Math.abs(da)*600+d*.15;aA=myP.a+da}})}
     for(let i=0;i<n;i++){const a=W.cone&&!shot?myP.a+(Math.random()-.5)*2*W.sp:aA+(n>1?(i-(n-1)/2)*spr*2/(n-1):0)+(n>1?0:(Math.random()-.5)*((TM.spr||1)>1?W0.sp*1.5:0));/* 기본 명중률 100%: 조준한 곳으로 정확히 (손떨림 특성만 흔들려요) */const v=W.boom?620:W.pc>50?1500:800;
-      bullets.push({x:myP.x+Math.cos(a)*24,y:myP.y+Math.sin(a)*24,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:W.life,dmg:W.dmg*(1+.08*up().dmg)*(1+.08*myLv())*(1+(TM.gun||0))*(1+.03*(PS().a||0))*myDmgM()*(shot&&W.n<5?.7:1),mine:1,h:1.2,pc:(W.pc||0)+(W.pc>50?0:(TM.pcx||0)),hit:new Set(),slow:W.slow,boom:W.boom,chain:W.chain,w:myW()})}
+      bullets.push({x:myP.x+Math.cos(a)*24,y:myP.y+Math.sin(a)*24,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:W.life,dmg:W.dmg*atkM()*(1+(TM.gun||0))*myDmgM()*(shot&&W.n<5?.7:1),mine:1,h:1.2,pc:(W.pc||0)+(W.pc>50?0:(TM.pcx||0)),hit:new Set(),slow:W.slow,boom:W.boom,chain:W.chain,w:myW()})}
     myFlash=pn;recoil=1;const big=W.n>3||W.dmg>=26;kick.x-=Math.cos(myP.a)*(big?.6:.3);kick.z-=Math.sin(myP.a)*(big?.6:.3);shake=Math.min(1,shake+(big?.25:W.rate>10?.03:.07));sfx(W.sfx||(shot?'shotgun':'shot'))}
   const rocketBoom=b=>{if(b.boomed)return;b.boomed=1;b.life=0;const BR=80*(TM.boom||1);/* 폭발 반지름 95→80 */b.dmg*=(TM.boom||1);boom3(b.x,b.y,BR);sfx('boom',.8);shake=Math.min(1,shake+.35);if(world.po)PPOS().forEach((p,i)=>{if(world.po[i]>0&&dist(b.x,b.y,p.x,p.y)<BR+50)pendHits['p'+i]=(pendHits['p'+i]||0)+b.dmg});for(const z of zs.values()){if(z.dead)continue;const d=dist(b.x,b.y,z.x,z.y);if(d<BR+ZT[z.t].r){const dm=b.dmg*(1-.55*d/BR);{const A=armOf(z);const dm2=A?Math.max(dm*.25,dm-A):dm;pendHits[z.id]=(pendHits[z.id]||0)+dm2;z.pend=(z.pend||0)+dm2}z.flash=1;if(z.hp-z.pend<=0){z.dead=1;z.deadAt=pn;killFx(z,true)}}}};
   const FIRE=['#ff922b','#ffd43b','#ff6b3d','#fff3b0'],ICE=['#a5d8ff','#e7f5ff','#74c0fc'];
@@ -1176,7 +1184,7 @@ function render(dt){const s=G,w=world,pn=performance.now();
 function drawOverlay(dt){const c=oc,W=innerWidth,H=innerHeight,pn=performance.now();c.clearRect(0,0,W,H);
   const P=(x,y,h)=>{G.v.set(x*K,h,y*K).project(G.cam);return [(G.v.x+1)/2*W,(1-G.v.y)/2*H,G.v.z<1]};c.textAlign='center';c.lineJoin='round';
   let boss=null;for(const z of zs.values()){if(z.dead)continue;if(BOSS[z.t])boss=z;const s=ZT[z.t].r/14*(z.e?1.4:1);if(z.e){const [ex,ey,eok]=P(z.x+z.kbx,z.y+z.kby,2.9*s);if(eok){const E=ELITE[z.e];c.font='900 12px "Noto Sans KR",sans-serif';c.lineWidth=3;c.strokeStyle='#000c';c.strokeText('엘리트 · '+E.n,ex,ey-4);c.fillStyle=E.c;c.fillText('엘리트 · '+E.n,ex,ey-4)}}if(z.hp>=z.mh)continue;const [x,y,ok]=P(z.x+z.kbx,z.y+z.kby,2.5*s);if(!ok)continue;const w2=BOSS[z.t]?80:34;const hp=Math.max(0,z.hp-(z.pend||0));c.fillStyle='#000a';c.fillRect(x-w2/2,y,w2,5);c.fillStyle='#ff5a4e';c.fillRect(x-w2/2,y,w2*hp/z.mh,5)}
-  if(boss){const w2=Math.min(420,W*.5),y=(document.body.classList.contains('demo')?30:10)+76,hp=Math.max(0,boss.hp-(boss.pend||0));c.fillStyle='#000b';c.fillRect(W/2-w2/2-3,y-3,w2+6,16);c.fillStyle='#c2417a';c.fillRect(W/2-w2/2,y,w2*hp/boss.mh,10);c.font='900 13px "Noto Sans KR",sans-serif';c.fillStyle='#fff';c.fillText(BNAME[boss.t]||'보스',W/2,y+28);
+  if(boss){const w2=Math.min(420,W*.5),y=(document.body.classList.contains('demo')?30:10)+76,hp=Math.max(0,boss.hp-(boss.pend||0));c.fillStyle='#000b';c.fillRect(W/2-w2/2-3,y-3,w2+6,16);c.fillStyle='#c2417a';c.fillRect(W/2-w2/2,y,w2*hp/boss.mh,10);c.font='900 13px "Noto Sans KR",sans-serif';c.fillStyle='#fff';c.fillText(BNAME[boss.t]||'보스',W/2,y+28);if(boss.t==='B'&&world.bsh){c.font='900 15px "Noto Sans KR",sans-serif';c.lineWidth=4;c.strokeStyle='#000';const st='🛡 수호대가 지키는 중 · 받는 피해 85% 감소';c.strokeText(st,W/2,y+68);c.fillStyle='#74c0fc';c.fillText(st,W/2,y+68)}
     {const tu=world.ag&&world.ag[boss.id];if(tu){const nm=tu===DB.uid?'나':(players[tu]?.n||'친구');c.font='900 15px "Noto Sans KR",sans-serif';c.lineWidth=4;c.strokeStyle='#000';const tx=`🎯 ${nm}${tu===DB.uid?'를':'을(를)'} 노리는 중`;c.strokeText(tx,W/2,y+48);c.fillStyle=tu===DB.uid?'#ff5a4e':'#ffd8a8';c.fillText(tx,W/2,y+48)}}}
   /* 보스 → 노리는 사람: 바닥에 빨간 점선 */
   for(const z of zs.values()){if(z.dead||!BOSS[z.t]||!world.ag)continue;const tu=world.ag[z.id];if(!tu)continue;const tp=tu===DB.uid?(myP.down?null:myP):others.get(tu);if(!tp)continue;
